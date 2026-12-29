@@ -1,6 +1,6 @@
 # McDonald's Agent Hub — Prompt Agent vs Hosted Agent
 
-**English** | [繁體中文](README.zh.md)
+**English** | [简体中文](README.zh.md)
 
 A demo website that shows the difference between a **Prompt Agent** and a **Hosted Agent** on Microsoft Foundry, and how to **evaluate** both. Both agents use the McDonald's China MCP service (`https://mcp.mcd.cn`, [docs](https://open.mcd.cn/mcp/doc)). The UI imitates McDonald's look and feel (red/yellow, Poppins + Noto Sans) in plain HTML5 + CSS + JavaScript and supports Traditional Chinese, Simplified Chinese and English.
 
