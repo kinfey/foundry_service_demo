@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+infra:
+    provider: microsoft.foundry
+name: deploy
+services:
+    kinfey-ai-ms-foundry-proj:
+        endpoint: https://kinfey-ai-ms-foundry.services.ai.azure.com/api/projects/kinfey-ai-ms-foundry-proj
+        host: azure.ai.project
+    mcd-combo-hosted-agent:
+        codeConfiguration:
+            dependencyResolution: remote_build
+            entryPoint: main.py
+            runtime: python_3_13
+        container:
+            resources:
+                cpu: "0.5"
+                memory: 1Gi
+        env:
+            PYTHONNOUSERSITE: "1"
+            MODEL_DEPLOYMENT: gpt-6.2-sol
+            MCD_MCP_KEY: ${MCD_MCP_KEY}
+        host: azure.ai.agent
+        kind: hosted
+        language: python
+        name: mcd-combo-hosted-agent
+        project: ./src/mcd-hosted-agent
+        protocols:
+            - protocol: responses
+              version: 2.0.0
+        uses:
+            - kinfey-ai-ms-foundry-proj

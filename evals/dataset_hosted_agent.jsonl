@@ -1,0 +1,3 @@
+{"id":"h1","query":"比較上海、北京的麥當勞套餐價格，並給我銷售建議","expected_agents":["meal_finder","price_comparer","sales_advisor"],"expected_cities":["上海","北京"],"must_include_any":["¥","元"],"expected_behavior":"兩城市同名套餐價格對比表，並基於真實優惠券給出建議，沒有券時明說"}
+{"id":"h2","query":"比較上海、北京、廣州的麥當勞套餐價格，並給我銷售建議","expected_agents":["meal_finder","price_comparer","sales_advisor"],"expected_cities":["上海","北京","廣州"],"must_include_any":["¥","元"],"expected_behavior":"三城市對比，指出最便宜城市"}
+{"id":"h3","query":"比較成都、杭州的麥當勞套餐價格，並給我銷售建議","expected_agents":["meal_finder","price_comparer","sales_advisor"],"expected_cities":["成都","杭州"],"must_include_any":["¥","元"],"expected_behavior":"兩城市對比與建議"}

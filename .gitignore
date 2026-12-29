@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+evals/results/
+node_modules/
+.cache/
+.pytest_cache/
+.DS_Store
+deploy/.azure/

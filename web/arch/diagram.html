@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#DA291C;--red-dark:#B71F14;--yellow:#FFC72C;--yellow-soft:#FFF4CC;--ink:#27251F;--muted:#6B6B6B;--bg:#FFFBEF}
+*{box-sizing:border-box}
+body{margin:0;width:1600px;height:1040px;background:var(--bg);color:var(--ink);font-family:"Poppins","Noto Sans TC","Noto Sans SC",sans-serif;position:relative;overflow:hidden}
+body:lang(zh-Hans){font-family:"Poppins","Noto Sans SC","Noto Sans TC",sans-serif}
+.title{position:absolute;left:0;top:0;width:100%;height:84px;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 40px;gap:16px;box-shadow:0 5px 0 var(--yellow)}
+.title img{height:44px}
+.title h1{margin:0;font-size:28px;font-weight:800}
+.title p{margin:0 0 0 auto;font-size:14px;opacity:.92}
+.zone{position:absolute;border-radius:22px;border:3px dashed;padding:0}
+.zone>.label{position:absolute;top:-16px;left:22px;background:var(--bg);padding:2px 14px;font-weight:800;font-size:16px;border-radius:999px}
+.z-user{border-color:#C9B97A;left:30px;top:130px;width:300px;height:520px}
+.z-user>.label{color:#8a5a00}
+.z-web{border-color:var(--red);left:380px;top:130px;width:330px;height:520px}
+.z-web>.label{color:var(--red)}
+.z-foundry{border-color:#0F6CBD;left:760px;top:130px;width:810px;height:560px;background:rgba(15,108,189,.04)}
+.z-foundry>.label{color:#0F6CBD}
+.z-eval{border-color:#2EAD33;left:30px;top:740px;width:1100px;height:270px;background:rgba(46,173,51,.04)}
+.z-eval>.label{color:#1f7a23}
+.z-mcp{border-color:var(--yellow);left:1180px;top:740px;width:390px;height:270px;background:var(--yellow-soft)}
+.z-mcp>.label{color:#8a5a00;background:var(--bg);left:auto;right:22px}
+.node{position:absolute;background:#fff;border:2px solid #fff;border-radius:16px;box-shadow:0 5px 0 rgba(218,41,28,.14),0 10px 22px rgba(0,0,0,.07);padding:12px 14px}
+.node h4{margin:0 0 4px;font-size:16px;font-weight:800;color:var(--red);line-height:1.25}
+.node p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
+.node .logos{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.node .logos img{height:30px}
+.node.y{background:var(--yellow-soft);border-color:var(--yellow)}
+.node.r{background:#FDE7E5;border-color:var(--red)}
+.node.b{background:#EAF3FC;border-color:#0F6CBD}
+.node.b h4{color:#0F6CBD}
+.node.g{background:#EAF7EB;border-color:#2EAD33}
+.node.g h4{color:#1f7a23}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--red);color:#fff;margin-top:6px}
+.tag.b{background:#0F6CBD}.tag.y{background:var(--yellow);color:var(--red)}
+svg.arrows{position:absolute;left:0;top:0;width:1600px;height:1040px;pointer-events:none}
+.alabel{position:absolute;background:var(--bg);font-size:12px;font-weight:700;color:var(--ink);padding:1px 8px;border-radius:999px;border:1.5px solid var(--yellow)}
+</style>
+</head>
+<body>
+<div class="title"><img src="../assets/logos/mcdonalds.svg" alt=""><h1 id="t-title"></h1><p id="t-sub"></p></div>
+
+<div class="zone z-user"><span class="label" id="l-user"></span></div>
+<div class="zone z-web"><span class="label" id="l-web"></span></div>
+<div class="zone z-foundry"><span class="label" id="l-foundry"></span></div>
+<div class="zone z-eval"><span class="label" id="l-eval"></span></div>
+<div class="zone z-mcp"><span class="label" id="l-mcp"></span></div>
+
+<!-- user -->
+<div class="node y" style="left:55px;top:170px;width:250px;height:210px">
+  <div class="logos"><img src="../assets/logos/html5.svg"><img src="../assets/logos/css3.svg"><img src="../assets/logos/javascript.svg"></div>
+  <h4 id="n-front"></h4><p id="d-front"></p><span class="tag y" id="g-i18n"></span>
+</div>
+<div class="node" style="left:55px;top:420px;width:250px;height:140px">
+  <h4 id="n-tabs"></h4><p id="d-tabs"></p>
+</div>
+
+<!-- web app -->
+<div class="node r" style="left:405px;top:170px;width:280px;height:200px">
+  <div class="logos"><img src="../assets/logos/appservice.svg"><img src="../assets/logos/python.svg"><img src="../assets/logos/fastapi.svg"></div>
+  <h4>webapp-kinfey-agent-service-app</h4><p id="d-web"></p><span class="tag" id="g-rg"></span>
+</div>
+<div class="node" style="left:405px;top:410px;width:280px;height:100px">
+  <div class="logos" style="margin:0 0 4px"><img src="../assets/logos/managed-identity.svg" style="height:26px"><h4 style="margin:0" id="n-mi"></h4></div>
+  <p id="d-mi"></p>
+</div>
+<div class="node" style="left:405px;top:530px;width:280px;height:100px">
+  <h4 id="n-cache"></h4><p id="d-cache"></p>
+</div>
+
+<!-- foundry -->
+<div class="node b" style="left:785px;top:170px;width:370px;height:220px">
+  <div class="logos"><img src="../assets/logos/foundry-agent.svg"><img src="../assets/logos/modelcontextprotocol.svg" style="height:26px"></div>
+  <h4 id="n-prompt"></h4><p id="d-prompt"></p><span class="tag b">mcd-deals-prompt-agent</span>
+</div>
+<div class="node b" style="left:1185px;top:170px;width:360px;height:110px">
+  <div class="logos" style="margin:0 0 4px"><img src="../assets/logos/foundry.svg"><h4 style="margin:0" id="n-conn"></h4></div>
+  <p id="d-conn"></p>
+</div>
+<div class="node b" style="left:1185px;top:300px;width:360px;height:90px">
+  <div class="logos" style="margin:0 0 4px"><img src="../assets/logos/foundry-models.svg"><h4 style="margin:0">gpt-6.2-sol</h4></div>
+  <p id="d-model"></p>
+</div>
+
+<div class="node r" style="left:785px;top:420px;width:760px;height:245px">
+  <div class="logos"><img src="../assets/logos/foundry-agent.svg"><img src="../assets/logos/deepseek.svg"><img src="../assets/logos/python.svg"></div>
+  <h4 id="n-hosted"></h4><p id="d-hosted" style="max-width:700px"></p><span class="tag" style="position:absolute;right:18px;top:16px">mcd-combo-hosted-agent</span>
+</div>
+<div class="node y" style="left:805px;top:545px;width:230px;height:100px"><h4 id="n-sa1"></h4><p id="d-sa1"></p></div>
+<div class="node y" style="left:1055px;top:545px;width:230px;height:100px"><h4 id="n-sa2"></h4><p id="d-sa2"></p></div>
+<div class="node y" style="left:1305px;top:545px;width:220px;height:100px"><h4 id="n-sa3"></h4><p id="d-sa3"></p></div>
+
+<!-- eval -->
+<div class="node g" style="left:55px;top:790px;width:300px;height:190px">
+  <div class="logos"><img src="../assets/logos/foundry-agent.svg"><img src="../assets/logos/modelcontextprotocol.svg" style="height:26px"></div>
+  <h4 id="n-ep"></h4><p id="d-ep"></p>
+</div>
+<div class="node g" style="left:395px;top:790px;width:330px;height:190px">
+  <div class="logos"><img src="../assets/logos/foundry.svg"><img src="../assets/logos/foundry-models.svg"></div>
+  <h4 id="n-ev"></h4><p id="d-ev"></p>
+</div>
+<div class="node g" style="left:765px;top:790px;width:340px;height:190px">
+  <div class="logos"><img src="../assets/logos/foundry-agent.svg"><img src="../assets/logos/deepseek.svg"><img src="../assets/logos/python.svg"></div>
+  <h4 id="n-eh"></h4><p id="d-eh"></p>
+</div>
+
+<!-- mcp -->
+<div class="node" style="left:1205px;top:790px;width:340px;height:190px">
+  <div class="logos"><img src="../assets/logos/mcdonalds.svg" style="height:34px"><img src="../assets/logos/modelcontextprotocol.svg" style="height:28px"></div>
+  <h4>mcp.mcd.cn</h4><p id="d-mcp"></p><span class="tag y" id="g-ro"></span>
+</div>
+
+<svg class="arrows" viewBox="0 0 1600 1040">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DA291C"/></marker>
+    <marker id="ahb" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0F6CBD"/></marker>
+    <marker id="ahg" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2EAD33"/></marker>
+  </defs>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path id="f1" data-flow="2" d="M305 270 H405" stroke="#DA291C" marker-end="url(#ah)"/>
+    <path id="f2" data-flow="2" d="M685 250 C730 250 740 270 785 270" stroke="#DA291C" marker-end="url(#ahb)"/>
+    <path id="f3" data-flow="2" d="M685 330 C730 330 740 540 785 540" stroke="#DA291C" marker-end="url(#ahb)"/>
+    <path id="f4" data-flow="1" d="M1155 225 H1185" stroke="#0F6CBD" marker-end="url(#ahb)"/>
+    <path id="f5" data-flow="1" d="M1155 345 H1185" stroke="#0F6CBD" marker-end="url(#ahb)"/>
+    <path d="M1365 420 V390" stroke="#0F6CBD" marker-end="url(#ahb)"/>
+    <path id="f6" data-flow="1" d="M1035 595 H1055" stroke="#DA291C" marker-end="url(#ah)"/>
+    <path id="f7" data-flow="1" d="M1285 595 H1305" stroke="#DA291C" marker-end="url(#ah)"/>
+    <path id="f8" data-flow="1" d="M1450 665 V790" stroke="#B88A00" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+    <path id="f9" data-flow="1" d="M785 370 H735 V715 H1300 V790" stroke="#B88A00" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+    <path id="f10" data-flow="1" d="M395 885 H355" stroke="#2EAD33" marker-end="url(#ahg)"/>
+    <path id="f11" data-flow="1" d="M725 885 H765" stroke="#2EAD33" marker-end="url(#ahg)"/>
+  </g>
+</svg>
+<div class="alabel" style="left:312px;top:238px" id="a-https"></div>
+<div class="alabel" style="left:545px;top:376px" id="a-entra"></div>
+<div class="alabel" style="left:900px;top:702px" id="a-mcpcall"></div>
+
+<script>
+const D = {
+"zh-Hant": {
+ "d-eh":"relevance · coherence · task_adherence；確定性檢查：subagent 委派鏈、跨城市價格數字準確、券不捏造、延遲。",
+ "n-eh":"評估 Hosted Agent",
+ "d-ep":"relevance · coherence · task_adherence；確定性檢查：MCP 工具選擇（優惠券、活動日曆）、只用唯讀工具、不下單。",
+ "n-ep":"評估 Prompt Agent",
+ "t-title":"麥當勞 Agent 中心 · 系統架構","t-sub":"Prompt Agent × Hosted Agent × Foundry 評估",
+ "l-user":"使用者端","l-web":"Azure App Service","l-foundry":"Microsoft Foundry 專案 · kinfey-ai-ms-foundry-proj","l-eval":"Agent 評估（Microsoft Foundry Evals）","l-mcp":"外部服務",
+ "n-front":"麥當勞風格前端","d-front":"HTML5 + CSS3 + JavaScript，Poppins / Noto Sans 字型，紅黃配色，支援三種語言。","g-i18n":"繁體 · 简体 · English",
+ "n-tabs":"五個選單頁面","d-tabs":"每日優惠 · 套餐比價 · Agent 評估 · Prompt vs Hosted · 系統架構",
+ "d-web":"FastAPI 提供靜態頁面與 /api/*，並呼叫兩個 Agent；每天 07:00 重新整理優惠快取。","g-rg":"rg-kinfey · Linux B1",
+ "n-mi":"系統指派受控識別","d-mi":"以 Entra ID 取得權杖呼叫 Foundry，無需儲存金鑰。",
+ "n-cache":"每日優惠快取","d-cache":"依日期與語言快取 Prompt Agent 的優惠結果。",
+ "n-prompt":"Prompt Agent（宣告式，無程式碼）","d-prompt":"模型 + 指示 + MCP 工具，由 Foundry 在服務端呼叫麥當勞 MCP，每天整理優惠券、活動與推薦。",
+ "d-model":"兩個 Agent 共用的 Foundry 模型部署。","n-conn":"專案連線 mcd-mcp","d-conn":"以連線保管 MCP 金鑰，不在 Agent 定義中暴露。",
+ "n-hosted":"Hosted Agent（自有程式碼，DeepSeek Harness Python SDK）","d-hosted":"Responses 協議、程式碼部署；orchestrator 委派三個 subagent，共享狀態，價格計算由程式碼確定性完成。",
+ "n-sa1":"① 套餐查找","d-sa1":"依城市查門店與套餐，取得價格。","n-sa2":"② 價格對比","d-sa2":"對相同套餐做跨城市價差比較。","n-sa3":"③ 銷售建議","d-sa3":"結合優惠券（若有）給出建議。",
+ "n-ev":"Foundry Evals","d-ev":"內建評估器，以 gpt-6.2-sol 作為評審，對每筆 query / response 打分並彙整指標。",
+ "d-mcp":"麥當勞中國 MCP 服務：優惠券、活動日曆、門店、套餐、計價。","g-ro":"僅唯讀工具",
+ "a-https":"HTTPS","a-entra":"Entra ID 權杖","a-mcpcall":"MCP JSON-RPC（唯讀）","a-drive":"驅動 UI"},
+"zh-Hans": {
+ "d-eh":"relevance · coherence · task_adherence；确定性检查：subagent 委派链、跨城市价格数字准确、券不捏造、延迟。",
+ "n-eh":"评估 Hosted Agent",
+ "d-ep":"relevance · coherence · task_adherence；确定性检查：MCP 工具选择（优惠券、活动日历）、只用只读工具、不下单。",
+ "n-ep":"评估 Prompt Agent",
+ "t-title":"麦当劳 Agent 中心 · 系统架构","t-sub":"Prompt Agent × Hosted Agent × Foundry 评估",
+ "l-user":"用户端","l-web":"Azure App Service","l-foundry":"Microsoft Foundry 项目 · kinfey-ai-ms-foundry-proj","l-eval":"Agent 评估（Microsoft Foundry Evals）","l-mcp":"外部服务",
+ "n-front":"麦当劳风格前端","d-front":"HTML5 + CSS3 + JavaScript，Poppins / Noto Sans 字体，红黄配色，支持三种语言。","g-i18n":"繁體 · 简体 · English",
+ "n-tabs":"五个菜单页面","d-tabs":"每日优惠 · 套餐比价 · Agent 评估 · Prompt vs Hosted · 系统架构",
+ "d-web":"FastAPI 提供静态页面与 /api/*，并调用两个 Agent；每天 07:00 刷新优惠缓存。","g-rg":"rg-kinfey · Linux B1",
+ "n-mi":"系统分配托管标识","d-mi":"通过 Entra ID 获取令牌调用 Foundry，无需保存密钥。",
+ "n-cache":"每日优惠缓存","d-cache":"按日期与语言缓存 Prompt Agent 的优惠结果。",
+ "n-prompt":"Prompt Agent（声明式，无代码）","d-prompt":"模型 + 指令 + MCP 工具，由 Foundry 在服务端调用麦当劳 MCP，每天整理优惠券、活动与推荐。",
+ "d-model":"两个 Agent 共用的 Foundry 模型部署。","n-conn":"项目连接 mcd-mcp","d-conn":"通过连接保管 MCP 密钥，不在 Agent 定义中暴露。",
+ "n-hosted":"Hosted Agent（自有代码，DeepSeek Harness Python SDK）","d-hosted":"Responses 协议、代码部署；orchestrator 委派三个 subagent，共享状态，价格计算由代码确定性完成。",
+ "n-sa1":"① 套餐查找","d-sa1":"按城市查门店与套餐，获取价格。","n-sa2":"② 价格对比","d-sa2":"对相同套餐做跨城市价差比较。","n-sa3":"③ 销售建议","d-sa3":"结合优惠券（如有）给出建议。",
+ "n-ev":"Foundry Evals","d-ev":"内置评估器，以 gpt-6.2-sol 作为评审，对每条 query / response 打分并汇总指标。",
+ "d-mcp":"麦当劳中国 MCP 服务：优惠券、活动日历、门店、套餐、计价。","g-ro":"仅只读工具",
+ "a-https":"HTTPS","a-entra":"Entra ID 令牌","a-mcpcall":"MCP JSON-RPC（只读）","a-drive":"驱动 UI"},
+"en": {
+ "d-eh":"relevance · coherence · task_adherence; deterministic checks: subagent delegation chain, cross-city price accuracy, no invented coupons, latency.",
+ "n-eh":"Evaluate the Hosted Agent",
+ "d-ep":"relevance · coherence · task_adherence; deterministic checks: MCP tool choice (coupons, campaign calendar), read-only tools only, no orders.",
+ "n-ep":"Evaluate the Prompt Agent",
+ "t-title":"McDonald's Agent Hub · Architecture","t-sub":"Prompt Agent × Hosted Agent × Foundry evaluation",
+ "l-user":"Client","l-web":"Azure App Service","l-foundry":"Microsoft Foundry project · kinfey-ai-ms-foundry-proj","l-eval":"Agent evaluation (Microsoft Foundry Evals)","l-mcp":"External service",
+ "n-front":"McDonald's-style frontend","d-front":"HTML5 + CSS3 + JavaScript, Poppins / Noto Sans fonts, red & yellow theme, three languages.","g-i18n":"繁體 · 简体 · English",
+ "n-tabs":"Five menu pages","d-tabs":"Daily deals · Combo comparison · Agent evaluation · Prompt vs Hosted · Architecture",
+ "d-web":"FastAPI serves the static site and /api/*, calls both agents, and refreshes the deals cache daily at 07:00.","g-rg":"rg-kinfey · Linux B1",
+ "n-mi":"System-assigned managed identity","d-mi":"Gets Entra ID tokens to call Foundry; no stored keys.",
+ "n-cache":"Daily deals cache","d-cache":"Caches the Prompt Agent's deals per day and language.",
+ "n-prompt":"Prompt Agent (declarative, no code)","d-prompt":"Model + instructions + MCP tool. Foundry calls the McDonald's MCP server-side to compile daily coupons, campaigns and picks.",
+ "d-model":"Foundry model deployment shared by both agents.","n-conn":"Project connection mcd-mcp","d-conn":"Holds the MCP key so it never appears in the agent definition.",
+ "n-hosted":"Hosted Agent (your code, DeepSeek Harness Python SDK)","d-hosted":"Responses protocol, code deploy. The orchestrator delegates to three subagents with shared state; price math is deterministic code.",
+ "n-sa1":"① Meal finder","d-sa1":"Looks up stores and combos per city with prices.","n-sa2":"② Price comparer","d-sa2":"Compares the same combo across cities.","n-sa3":"③ Sales advisor","d-sa3":"Advice combined with coupons, if any.",
+ "n-ev":"Foundry Evals","d-ev":"Built-in evaluators with gpt-6.2-sol as judge score every query / response and aggregate the metrics.",
+ "d-mcp":"McDonald's China MCP service: coupons, campaign calendar, stores, meals, pricing.","g-ro":"Read-only tools only",
+ "a-https":"HTTPS","a-entra":"Entra ID token","a-mcpcall":"MCP JSON-RPC (read-only)","a-drive":"drives UI"}
+};
+const lang = new URLSearchParams(location.search).get("lang") || "zh-Hant";
+document.documentElement.lang = lang;
+for (const [k, v] of Object.entries(D[lang])) { const e = document.getElementById(k); if (e) e.textContent = v; }
+document.fonts.ready.then(() => document.body.dataset.ready = "1");
+</script>
+
+<style>
+.live path[data-flow]{stroke-dasharray:8 7;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-30}}
+.badge{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:800 13px/24px Poppins,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 4px rgba(0,0,0,.3);z-index:5}
+.live .z-eval .label::after{content:""}
+</style>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has("live")) return;
+  document.body.classList.add("live");
+  const ns = "http://www.w3.org/2000/svg", svg = document.querySelector("svg.arrows");
+  const colors = {f1:"#DA291C",f2:"#DA291C",f3:"#DA291C",f4:"#0F6CBD",f5:"#0F6CBD",f6:"#DA291C",f7:"#DA291C",f8:"#B88A00",f9:"#B88A00",f10:"#2EAD33",f11:"#2EAD33"};
+  const mk = (id, back, delay) => {
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("r", back ? 5 : 7); c.setAttribute("fill", back ? "#FFC72C" : colors[id]);
+    c.setAttribute("stroke", "#fff"); c.setAttribute("stroke-width", 2);
+    const m = document.createElementNS(ns, "animateMotion");
+    m.setAttribute("dur", "2.4s"); m.setAttribute("repeatCount", "indefinite"); m.setAttribute("begin", delay + "s");
+    if (back) { m.setAttribute("keyPoints", "1;0"); m.setAttribute("keyTimes", "0;1"); m.setAttribute("calcMode", "linear"); }
+    const r = document.createElementNS(ns, "mpath"); r.setAttributeNS("http://www.w3.org/1999/xlink", "href", "#" + id);
+    m.appendChild(r); c.appendChild(m); svg.appendChild(c);
+  };
+  document.querySelectorAll("path[data-flow]").forEach((p, i) => {
+    mk(p.id, false, (i % 5) * 0.4);
+    if (!["f6","f7","f9","f10","f11"].includes(p.id)) mk(p.id, true, 1.2 + (i % 5) * 0.4);
+  });
+  [[1,336,258],[2,722,232],[3,722,420],[4,752,704],[5,1462,690],[6,1033,570],[7,375,858]].forEach(([n,x,y]) => {
+    const b = document.createElement("div"); b.className = "badge"; b.textContent = n; b.style.left = x + "px"; b.style.top = y + "px"; document.body.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

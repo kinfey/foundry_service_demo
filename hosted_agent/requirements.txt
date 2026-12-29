@@ -1,0 +1,6 @@
+deepseek-harness
+azure-identity
+httpx
+fastapi
+uvicorn
+python-dotenv

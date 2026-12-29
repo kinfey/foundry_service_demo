@@ -1,0 +1,10 @@
+deepseek-harness
+azure-ai-projects
+azure-ai-evaluations
+azure-identity
+httpx
+fastapi
+uvicorn
+python-dotenv
+playwright
+pytest

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title">麥當勞 · Agent 優惠與比價中心</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="arches" viewBox="0 0 100 80" aria-hidden="true"><path d="M8 78V30C8 6 30 6 38 30l12 30 12-30c8-24 30-24 30 0v48" fill="none" stroke="#FFC72C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><h1 data-i18n="brand">麥當勞 Agent 中心</h1><p>Prompt Agent × Hosted Agent</p></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="deals" role="tab" data-testid="tab-deals" data-i18n="tab_deals">🎟️ 每日優惠</button>
+      <button class="tab" data-tab="compare" role="tab" data-testid="tab-compare" data-i18n="tab_compare">🍔 套餐比價</button>
+      <button class="tab" data-tab="eval" role="tab" data-testid="tab-eval" data-i18n="tab_eval">📊 Agent 評估</button>
+      <button class="tab" data-tab="diff" role="tab" data-testid="tab-diff" data-i18n="tab_diff">⚖️ Prompt vs Hosted</button>
+      <button class="tab" data-tab="arch" role="tab" data-testid="tab-arch" data-i18n="tab_arch">🏗️ 系統架構</button>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button class="lang" data-lang="zh-Hant" data-testid="lang-zh-Hant">繁</button>
+      <button class="lang" data-lang="zh-Hans" data-testid="lang-zh-Hans">简</button>
+      <button class="lang" data-lang="en" data-testid="lang-en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <span class="pill" data-i18n="pill">我就喜歡 · i'm lovin' it</span>
+      <h2 id="hero-title">今天有什麼好康？</h2>
+      <p id="hero-sub">Prompt Agent 透過麥當勞 MCP 每天為你整理最新優惠。</p>
+    </div>
+    <div class="hero-fries" aria-hidden="true">🍟</div>
+  </section>
+
+  <main>
+    <!-- Deals: Prompt Agent -->
+    <section id="panel-deals" class="panel active">
+      <div class="card">
+        <div class="card-head">
+          <h3><span data-i18n="deals_title">今日優惠</span> <small id="deals-meta"></small></h3>
+          <button class="btn" id="deals-refresh" data-testid="deals-refresh" data-i18n="refresh">重新整理</button>
+        </div>
+        <div class="agent-badge prompt" data-i18n="badge_prompt">Prompt Agent · gpt-6.2-sol · MCP</div>
+        <div id="deals-out" class="md" data-testid="deals-out"><div class="loading" data-i18n="loading">載入中…</div></div>
+        <div id="deals-tools" class="chips" data-testid="deals-tools"></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="ask_title">問問優惠小助手</h3>
+        <form id="prompt-form" class="ask">
+          <input id="prompt-input" data-testid="prompt-input" value="今天有什麼可以領的券？" data-i18n-value="prompt_default" data-i18n-aria="aria_q" aria-label="問題">
+          <button class="btn" type="submit" data-testid="prompt-submit" data-i18n="submit">送出</button>
+        </form>
+        <div id="prompt-out" class="md" data-testid="prompt-out"></div>
+        <div id="prompt-tools" class="chips" data-testid="prompt-tools"></div>
+      </div>
+    </section>
+
+    <!-- Compare: Hosted Agent -->
+    <section id="panel-compare" class="panel">
+      <div class="card">
+        <h3 data-i18n="hosted_title">跨城市套餐比價與銷售建議</h3>
+        <div class="agent-badge hosted" data-i18n="badge_hosted">Hosted Agent · DeepSeek Harness · 3 個 subagent</div>
+        <form id="hosted-form" class="ask">
+          <input id="hosted-input" data-testid="hosted-input" value="比較上海、北京、廣州的麥當勞套餐價格，並給我銷售建議" data-i18n-value="hosted_default" data-i18n-aria="aria_q" aria-label="問題">
+          <button class="btn" type="submit" data-testid="hosted-submit" data-i18n="analyze">分析</button>
+        </form>
+        <div class="city-chips" id="city-chips">
+          <button type="button" data-q="比較上海、北京的麥當勞套餐價格，並給我銷售建議" data-i18n="chip1" data-i18n-q="chip1_q">上海 vs 北京</button>
+          <button type="button" data-q="比較上海、北京、廣州的麥當勞套餐價格，並給我銷售建議" data-i18n="chip2" data-i18n-q="chip2_q">三城比較</button>
+          <button type="button" data-q="比較成都、杭州的麥當勞套餐價格，並給我銷售建議" data-i18n="chip3" data-i18n-q="chip3_q">成都 vs 杭州</button>
+        </div>
+        <div id="hosted-flow" class="flow" data-testid="hosted-flow"></div>
+        <div id="hosted-out" class="md" data-testid="hosted-out"></div>
+        <div id="hosted-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Evaluation -->
+    <section id="panel-eval" class="panel">
+      <div class="card">
+        <h3 data-i18n="eval_title">Agent 評估（Playwright + Microsoft Foundry）</h3>
+        <p class="muted" data-i18n="eval_desc">Playwright 透過這個網站驅動兩個 Agent，擷取回答與工具軌跡，再由 Foundry 評估器（gpt-6.2-sol 作為評審）打分。</p>
+        <div id="eval-out" data-testid="eval-out" class="eval-grid"></div>
+      </div>
+    </section>
+
+    <!-- Difference -->
+    <section id="panel-diff" class="panel">
+      <div class="card">
+        <h3 data-i18n="diff_title">Prompt Agent 與 Hosted Agent 的差異</h3>
+        <table class="tbl" data-testid="diff-table" id="diff-table"></table>
+      </div>
+    </section>
+
+    <!-- Architecture -->
+    <section id="panel-arch" class="panel">
+      <div class="card">
+        <div class="card-head"><h3 data-i18n="arch_title">系統架構圖</h3>
+          <a class="btn" id="arch-download" href="assets/architecture-zh-Hant.png" download data-testid="arch-download" data-i18n="arch_download">下載 PNG</a></div>
+        <p class="muted" data-i18n="arch_desc"></p>
+        <div id="arch-wrap" class="arch-wrap"><iframe id="arch-frame" data-testid="arch-frame" title="architecture" src="arch/diagram.html?live=1&lang=zh-Hant" scrolling="no"></iframe></div>
+        <p class="muted"><span class="dot-legend p"></span><span data-i18n="flow_req"></span> &nbsp; <span class="dot-legend r"></span><span data-i18n="flow_res"></span></p>
+        <ol id="flow-steps" class="flow-steps" data-testid="flow-steps"></ol>
+      </div>
+      <div class="card">
+        <h3 data-i18n="arch_comp">元件與技術</h3>
+        <table class="tbl" id="arch-table" data-testid="arch-table"></table>
+      </div>
+    </section>
+  </main>
+  <footer data-i18n="footer">Demo 專案</footer>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
