@@ -6,7 +6,7 @@
 
 | | Prompt Agent | Hosted Agent |
 |---|---|---|
-| 用途 | 透过 MCP 获取每日优惠 | 多城市套餐查找 → 价格对比 → 销售建议 |
+| 用途 | 通过 MCP 获取每日优惠 | 多城市套餐查找 → 价格对比 → 销售建议 |
 | 实作 | `prompt_agent/` — Foundry 托管（模型 + 指示 + MCP 工具），无代码部署 | `hosted_agent/` — Python + DeepSeek Harness SDK，orchestrator + 3 个 subagent，代码部署 |
 | 模型 | gpt-6.2-sol | gpt-6.2-sol |
 | 由谁运行流程 | Foundry 服务 | 你的代码（价格计算确定性、共享状态） |
@@ -58,11 +58,11 @@ pytest evals/e2e -q          # UI 冒烟测试（标签页、主题、语言、�
 
 ## 设计说明
 
-- **安全** — 仅开放唯读 MCP 工具（`common/config.py: READ_ONLY_TOOLS`），不下单、不取消、不领券；密钥不进入代码或 Agent 定义。
-- `deepseek-harness`（PyPI 0.3.1）只封装 chat/completions；gpt-6.2-sol 的函数工具须走 Responses API，因此 `harness_runtime.py` 透过 harness 所包装的 OpenAI client 调用 Responses API。
+- **安全** — 仅开放只读 MCP 工具（`common/config.py: READ_ONLY_TOOLS`），不下单、不取消、不领券；密钥不进入代码或 Agent 定义。
+- `deepseek-harness`（PyPI 0.3.1）只封装 chat/completions；gpt-6.2-sol 的函数工具须走 Responses API，因此 `harness_runtime.py` 通过 harness 所包装的 OpenAI client 调用 Responses API。
 - 价格取自各城市「单一代表门店」的 MCP `calculate-price`（人民币）。
-- 切勿提交 `.env` 或 `deploy/.azure/`，其中含有机密。
+- 切勿提交 `.env` 或 `deploy/.azure/`，其中含有机密信息。
 
 ## 免责声明
 
-演示项目。数据来自麦当劳中国 MCP 服务。界面仅为风格模仿，并非官方网站。麦当劳及其他产品与技术商标皆属各自拥有者。
+演示项目。数据来自麦当劳中国 MCP 服务。界面仅为风格模仿，并非官方网站。麦当劳及其他产品与技术标识均属各自所有者。
